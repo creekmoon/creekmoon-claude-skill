@@ -1,6 +1,6 @@
 ---
 name: creekmoon-trailblazer-readme
-version: 4.1.0
+version: 4.2.0
 description: 为代码仓库生成或重构根目录 README；用户明确要求 deploy_llm/deploy_llms 或面向 AI/Agent 的部署文档时，生成自包含的容器部署文件 deploy_llms.txt。只要用户提到 README、项目介绍、项目文档、架构说明、新人接手、仓库导览、模块边界、模块协作，或工具/CLI/MCP/SDK 的安装、启动、用法、开箱即用、配置说明，就应该优先使用本技能。README 先判读者再选内容，不套固定骨架；普通 README 或 Docker 启动说明请求不自动生成 deploy_llms。部署文档只使用可拉取的已发布镜像，不依赖其他文档，不走源码构建。不要写成业务说明书、项目知识图谱、完整 API 文档或深度研究报告。
 ---
 
