@@ -111,10 +111,20 @@ zone / support zone / action zone / feedback zone]
 ### Screen Inventory
 [Which screens/views must exist and what job each one does]
 
-### Information Priorities
+### Information Inventory
 [Which information the user needs most, in order of importance, and which
 zone of the skeleton it lands in: "sync status sits in the decision zone,
-visible at a glance".]
+visible at a glance". Anything a reader would otherwise have to see in a
+picture belongs here.]
+
+| Screen | Zone | Information shown | Order / rule | Source |
+|--------|------|-------------------|--------------|--------|
+| [Screen] | Decision / Support / Action / Feedback | [What is shown] | [Sort order, threshold, when it is promoted] | [Where the data comes from, if not obvious] |
+
+### Prototype
+[Link to an existing prototype or design file, and say which tool or skill
+produced it. Write "none" when there is none — a PRD does not require one, and
+this skill does not draw it by default.]
 
 ### Interaction Model
 - Primary flow: [numbered steps with interaction details]

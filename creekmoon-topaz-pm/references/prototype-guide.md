@@ -1,17 +1,25 @@
-# Prototype Generation Guide
+# Prototype Generation Guide (Fallback)
 
-Use this guide when the user requests a prototype. Generate single-file HTML
-prototypes that can be opened directly in a browser.
+Use this guide **only when the prototype ladder in SKILL.md lands on rung 3**:
+the user has no existing prototype, no skill in the session can produce one,
+and the user has confirmed they want a wireframe. If a prototype skill is
+available, hand it the structure instead of drawing here. An explicit request
+from the user to draw it yourself also lands here.
 
-## Positioning: Structural Source of Truth, Visually Blank on Purpose
+Generate single-file HTML prototypes that can be opened directly in a browser.
 
-A PM prototype is the **structural source of truth**: it commits to the
-decisions made in `references/structure.md` — page form, layout skeleton,
-information zoning, screen inventory, flows, and states. What it deliberately
-does NOT commit to is visual design: it makes no claims about colors,
-typography, spacing systems, or brand. Visual execution happens downstream (a
-human designer or creekmoon-aglaea-design), on top of this structure —
-enhancing it, not renegotiating it.
+## Positioning: A Rendering of Decided Structure, Visually Blank on Purpose
+
+This fallback wireframe renders decisions that are already made and already
+recorded in text (`references/structure.md`, the information inventory, the
+state inventory). It is never the only place a decision is recorded: anything
+that appears here and nowhere in the text is a gap in the blueprint, not a
+feature of the prototype.
+
+What it deliberately does NOT commit to is visual design: it makes no claims
+about colors, typography, spacing systems, or brand. Visual execution happens
+downstream (a human designer or creekmoon-aglaea-design), on top of this
+structure — enhancing it, not renegotiating it.
 
 Therefore prototypes are **grayscale wireframes**:
 
@@ -67,7 +75,8 @@ but nothing beyond that.
    actually work with mock data.
 5. **Recovery paths** — what the user clicks when something goes wrong.
 
-If a screen or state exists in the PRD but not in the prototype, that's a gap.
+If a screen or state exists in the blueprint but not in the prototype, that's a
+gap.
 
 ## Building Blocks
 
