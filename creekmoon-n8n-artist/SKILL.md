@@ -1,6 +1,6 @@
 ---
-name: n8n-artist
-version: 1.7.2
+name: creekmoon-n8n-artist
+version: 1.8.0
 description: N8N艺术家——n8n 工作流编排美学与健康管理技能：以编排分布整理（节点坐标重排、画布分区、消除连线交叉）、节点命名规范（动词+业务对象的语义命名）、Code 节点 JS/Python 优雅代码风格、执行历史与失效变量引用异常巡检（含表达式健康检查）、Agent 工具编排设计（工具调用链顺序与兜底、toolDescription、$fromAI 参数质量、检索覆盖缝隙）、LLM 节点提示词瘦身去废话（默认保守改动+前后对比预览确认）、工作流检查与四维评分（命名/参数/历史运行/业务编排各 10 分，逐节点过检查清单）为核心能力。支持经 n8n MCP 自动拉取工作流 JSON 与执行历史，也支持用户直接粘贴 workflow JSON。Make sure to use this skill whenever the user 要对 n8n 工作流做检查或评分（工作流检查/工作流评分/体检/打分/量化健康度）、优化一个 n8n 工作流、整理编排节点分布或画布布局、规范节点命名、审查 Code 节点代码风格、排查工作流执行失败与节点异常、查找失效的变量引用与表达式、设计或优化 AI Agent 的工具调用（工具描述、调用顺序、检索类工具不命中）、精简 AI Agent / LLM 节点的提示词减少废话和 token 消耗，或粘贴 n8n workflow JSON 要求 review。即使用户只说"这个 n8n 流程有没有问题""帮我检查一下这个工作流""帮我整理一下编排""这个 workflow 一直报错""Agent 该调的没调、该查的查不到"也应触发。
 ---
 

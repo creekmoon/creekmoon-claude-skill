@@ -22,7 +22,7 @@ set "API_URL=https://gitee.com/api/v5/repos/creekmoon/creekmoon-claude-skill/con
 :: ALIAS_NEW_n  = the new directory name (the one in the repo now)
 :: Newest aliases first so version checks prefer the latest old copy.
 :: ----------------------------------------------------------------
-set "ALIAS_COUNT=5"
+set "ALIAS_COUNT=6"
 set "ALIAS_OLD_1=creekmoon-trailblazer-readme"
 set "ALIAS_NEW_1=creekmoon-readme"
 set "ALIAS_OLD_2=creekmoon-lightcone-readme"
@@ -33,6 +33,8 @@ set "ALIAS_OLD_4=creekmoon-cerydra-codex"
 set "ALIAS_NEW_4=creekmoon-codex"
 set "ALIAS_OLD_5=creekmoon-topaz-pm"
 set "ALIAS_NEW_5=creekmoon-pm"
+set "ALIAS_OLD_6=n8n-artist"
+set "ALIAS_NEW_6=creekmoon-n8n-artist"
 
 :: ----------------------------------------------------------------
 :: Removed skills: deleted from the repo; clean up local copies on update

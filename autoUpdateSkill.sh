@@ -27,6 +27,7 @@ ALIAS_NEW=(
     "creekmoon-design"
     "creekmoon-codex"
     "creekmoon-pm"
+    "creekmoon-n8n-artist"
 )
 ALIAS_OLD=(
     "creekmoon-trailblazer-readme"
@@ -34,6 +35,7 @@ ALIAS_OLD=(
     "creekmoon-aglaea-design"
     "creekmoon-cerydra-codex"
     "creekmoon-topaz-pm"
+    "n8n-artist"
 )
 
 # Removed skills: deleted from the repo; clean up local copies on update
