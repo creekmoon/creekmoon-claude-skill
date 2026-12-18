@@ -34,6 +34,13 @@ set "ALIAS_NEW_4=creekmoon-codex"
 set "ALIAS_OLD_5=creekmoon-topaz-pm"
 set "ALIAS_NEW_5=creekmoon-pm"
 
+:: ----------------------------------------------------------------
+:: Removed skills: deleted from the repo; clean up local copies on update
+:: ----------------------------------------------------------------
+set "REMOVED_COUNT=2"
+set "REMOVED_1=creekmoon-fuxuan-testcase"
+set "REMOVED_2=creekmoon-strategic-decision-report"
+
 :: ================================================================
 :: STEP 0 - Connectivity
 :: ================================================================
@@ -223,6 +230,7 @@ for /l %%i in (1,1,%SKCOUNT%) do (
 )
 
 :DONE
+call :REMOVE_DELETED_SKILLS
 echo.
 echo  ================================================================
 echo    Done!  Installed to:
@@ -299,6 +307,20 @@ for /l %%a in (1,1,%ALIAS_COUNT%) do (
             ) else (
                 echo          [MIGRATED] Removed old directory: !ALIAS_OLD_%%a!
             )
+        )
+    )
+)
+goto :EOF
+
+:REMOVE_DELETED_SKILLS
+:: Clean up local copies of skills that have been removed from the repository
+for /l %%a in (1,1,%REMOVED_COUNT%) do (
+    if exist "%TDIR%\!REMOVED_%%a!" (
+        rd /s /q "%TDIR%\!REMOVED_%%a!" 2>nul
+        if exist "%TDIR%\!REMOVED_%%a!" (
+            echo          [WARN] Failed to remove obsolete skill: !REMOVED_%%a!
+        ) else (
+            echo          [REMOVED] Deleted obsolete skill: !REMOVED_%%a!
         )
     )
 )

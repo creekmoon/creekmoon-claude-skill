@@ -36,6 +36,12 @@ ALIAS_OLD=(
     "creekmoon-topaz-pm"
 )
 
+# Removed skills: deleted from the repo; clean up local copies on update
+REMOVED_SKILLS=(
+    "creekmoon-fuxuan-testcase"
+    "creekmoon-strategic-decision-report"
+)
+
 # Colors (best-effort)
 if [ -t 1 ]; then
     C_RESET=$'\033[0m'; C_BOLD=$'\033[1m'; C_DIM=$'\033[2m'
@@ -311,6 +317,22 @@ remove_alias() {
     done
 }
 
+remove_deleted_skills() {
+    # Clean up local copies of skills that have been removed from the repository
+    local name dir
+    for name in "${REMOVED_SKILLS[@]}"; do
+        dir="$TDIR/$name"
+        if [ -d "$dir" ]; then
+            rm -rf "$dir"
+            if [ ! -d "$dir" ]; then
+                echo "         [REMOVED] Deleted obsolete skill: $name"
+            else
+                echo "         [WARN] Failed to remove obsolete skill: $name"
+            fi
+        fi
+    done
+}
+
 install_from_repo() {
     mkdir -p "$TDIR"
     local i
@@ -412,6 +434,7 @@ step1_location
 step2_list
 step2_pick
 step3_install
+remove_deleted_skills
 
 echo
 echo " ================================================================"
