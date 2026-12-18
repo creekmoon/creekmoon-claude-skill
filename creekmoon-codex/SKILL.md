@@ -1,10 +1,10 @@
 ---
-name: creekmoon-cerydra-codex
-version: 2.0.0
+name: creekmoon-codex
+version: 2.1.0
 description: 从现有代码中提炼某个维度的业务规律与稳定约定，生成指南性规范文件（中文名_rule.md）——以"推荐怎么写 + 背后规律 + 何时可偏离"为主体而非强制条文，并默认派发子代理做规律侦察与反例核查以保证事实质量。Make sure to use this skill whenever the user wants to整理某个模块的开发规范、抽取某类通用规则、把现有实现沉淀成 `.cursor/rules` 或 `xxx_rule.md`、为某个开发场景定义约定与推荐写法、或对齐新老实现方式。适用于模块级规则和横切规则。不要用于直接写业务代码、做系统架构设计、写分析报告或做代码 review。
 ---
 
-# Cerydra Codex - 代码规律提炼器
+# Creekmoon Codex - 代码规律提炼器
 
 ## 技能定位
 

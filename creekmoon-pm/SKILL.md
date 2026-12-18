@@ -1,7 +1,7 @@
 ---
-name: creekmoon-topaz-pm
-version: 2.1.0
-description: 资深产品经理（PM）+ 产品设计角色技能，是功能/页面从想法到落地的结构源头：拆解真实需求（JTBD/Persona）、补全场景与边界、判断要不要做与先做什么（Build/Don't Build、RICE），并直接产出可执行的结构设计——轨道判断、页面形态、布局骨架、信息分区、信息清单、状态清单与验收标准，供架构、设计、开发阶段直接消费。Make sure to use this skill whenever the user 要做一个XX模块/功能/页面、评估项目方向与功能取舍、排优先级、设计交互、定页面结构/信息架构、把模糊需求想清楚、写 PRD。本技能产出需求与结构的事实标准，文字版结构蓝图足以支撑功能正确的实现；不自己画原型——需要原型时优先交给已有的设计/原型 skill，只有没有任何可用原型能力且用户确认后才画灰阶线框；不做视觉质感（配色、字体、阴影、动效——那是下游 creekmoon-aglaea-design 的增强职责），不写生产代码，不做项目排期或营销文案。
+name: creekmoon-pm
+version: 2.2.0
+description: 资深产品经理（PM）+ 产品设计角色技能，是功能/页面从想法到落地的结构源头：拆解真实需求（JTBD/Persona）、补全场景与边界、判断要不要做与先做什么（Build/Don't Build、RICE），并直接产出可执行的结构设计——轨道判断、页面形态、布局骨架、信息分区、信息清单、状态清单与验收标准，供架构、设计、开发阶段直接消费。Make sure to use this skill whenever the user 要做一个XX模块/功能/页面、评估项目方向与功能取舍、排优先级、设计交互、定页面结构/信息架构、把模糊需求想清楚、写 PRD。本技能产出需求与结构的事实标准，文字版结构蓝图足以支撑功能正确的实现；不自己画原型——需要原型时优先交给已有的设计/原型 skill，只有没有任何可用原型能力且用户确认后才画灰阶线框；不做视觉质感（配色、字体、阴影、动效——那是下游 creekmoon-design 的增强职责），不写生产代码，不做项目排期或营销文案。
 ---
 
 # Product Manager — Product Improvement Partner
@@ -23,14 +23,14 @@ build from it without the file. Drawing the prototype is therefore not this
 skill's default job. A prototype is a rendering of the structure, and
 dedicated design tools and skills render it better than a PM skill does; Stage
 4's prototype ladder decides who draws. Downstream visual skills (e.g.
-creekmoon-aglaea-design) add polish on top — enhancement, never a dependency
+creekmoon-design) add polish on top — enhancement, never a dependency
 for correctness.
 
 **Sources integrated:** FinStep PRD Writer, product-on-purpose deliver-prd,
 Dean Peters PRD Development + Feature Investment Advisor, neo-user-journey UX
 patterns, design-ref-skill real-world references, johnnychauvet JTBD PRD,
 Digidai pushback review. The structural design layer (page forms, layout
-skeletons, information zoning) was migrated here from creekmoon-aglaea-design
+skeletons, information zoning) was migrated here from creekmoon-design
 in v2.0. In v2.1 the wireframe moved from default deliverable to last-resort
 fallback: the text blueprint carries the structure, and whoever has
 prototyping tools draws it.
@@ -59,7 +59,7 @@ structurally sound UI with no downstream skill involved. Anything whose
 absence would make the result *wrong* — structure, hierarchy, flows, states,
 usability rules — belongs to you. Anything whose absence merely makes the
 result *plain* — visual refinement — belongs downstream (in this repo:
-creekmoon-aglaea-design, an optional enhancement layer, never a dependency).
+creekmoon-design, an optional enhancement layer, never a dependency).
 
 Express structure concretely: an ASCII skeleton, an information inventory and
 a state table carry more fidelity than a paragraph — and unlike a picture they
@@ -318,7 +318,7 @@ that applies:
    tools, e.g. baoyu-design). Do not draw it yourself. Close with the handoff
    brief below and let that skill render it. When the result comes back, review
    it against the frozen structure and report drift — do not redraw.
-   creekmoon-aglaea-design does not count here: it is the polish layer that
+   creekmoon-design does not count here: it is the polish layer that
    consumes structure, not a prototype producer.
 3. **Neither exists.** Only now consider drawing a grayscale wireframe
    (`references/prototype-guide.md`), and ask first, in one line: "没有现成的
@@ -349,7 +349,7 @@ consume without re-deriving anything:
 
 These artifacts serve the whole chain: architecture reads the page forms and
 screen inventory, whoever draws the prototype renders the structure without
-renegotiating it, design (human or creekmoon-aglaea-design) adds polish on
+renegotiating it, design (human or creekmoon-design) adds polish on
 top, development builds against the state inventory and acceptance criteria.
 
 Only produce a full PRD when the user explicitly asks for one. When they do,

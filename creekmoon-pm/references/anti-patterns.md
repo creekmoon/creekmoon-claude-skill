@@ -6,7 +6,7 @@ AI-generated UX failures. Flag violations and provide fixes.
 Scope note: this checklist covers structure, flow, information architecture,
 and content strategy — the levels this skill owns. Visual anti-patterns
 (gradients, radii, shadows, typography, decorative styling) are
-design-execution concerns owned downstream (creekmoon-aglaea-design) and are
+design-execution concerns owned downstream (creekmoon-design) and are
 deliberately NOT covered here; don't expand into them.
 
 ## Structure Anti-Patterns

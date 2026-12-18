@@ -15,12 +15,26 @@ TDIR=""
 SKILLS=()
 REMOTE_VERS=()
 LOCAL_VERS=()
+MIGRATED=()
 
 # Alias map: when a skill directory is renamed, add a parallel entry here.
 # ALIAS_NEW[i] = current directory name in the repo
 # ALIAS_OLD[i] = old directory name to clean up after installing the new one
-ALIAS_NEW=("creekmoon-trailblazer-readme")
-ALIAS_OLD=("creekmoon-lightcone-readme")
+# Newest aliases first so version checks prefer the latest old copy.
+ALIAS_NEW=(
+    "creekmoon-readme"
+    "creekmoon-readme"
+    "creekmoon-design"
+    "creekmoon-codex"
+    "creekmoon-pm"
+)
+ALIAS_OLD=(
+    "creekmoon-trailblazer-readme"
+    "creekmoon-lightcone-readme"
+    "creekmoon-aglaea-design"
+    "creekmoon-cerydra-codex"
+    "creekmoon-topaz-pm"
+)
 
 # Colors (best-effort)
 if [ -t 1 ]; then
@@ -90,6 +104,7 @@ add_skill() {
     SKILLS+=("$1")
     REMOTE_VERS+=("N/A")
     LOCAL_VERS+=("---")
+    MIGRATED+=("N")
 }
 
 load_skills_git() {
@@ -178,7 +193,7 @@ fetch_local_ver() {
     if [ -f "$f" ]; then
         LOCAL_VERS[$idx]=$(extract_version "$f")
     fi
-    # Alias fallback: if skill was renamed, report old version so it shows as [update] not [new]
+    # Alias fallback: if skill was renamed, flag MIGRATED so it shows as [migrate]
     if [ "${LOCAL_VERS[$idx]}" = "---" ]; then
         local j
         for j in "${!ALIAS_NEW[@]}"; do
@@ -186,6 +201,8 @@ fetch_local_ver() {
                 local old_f="$TDIR/${ALIAS_OLD[$j]}/SKILL.md"
                 if [ -f "$old_f" ]; then
                     LOCAL_VERS[$idx]=$(extract_version "$old_f")
+                    MIGRATED[$idx]="Y"
+                    break
                 fi
             fi
         done
@@ -220,7 +237,9 @@ step2_list() {
     echo " ---- ---------------------------------------- ------------ ------------ --------"
     for i in "${!SKILLS[@]}"; do
         local st="[new   ]"
-        if [ "${LOCAL_VERS[$i]}" != "---" ]; then
+        if [ "${MIGRATED[$i]:-N}" = "Y" ]; then
+            st="[migrate]"
+        elif [ "${LOCAL_VERS[$i]}" != "---" ]; then
             if [ "${LOCAL_VERS[$i]}" = "${REMOTE_VERS[$i]}" ]; then
                 st="[ok    ]"
             else
@@ -282,7 +301,11 @@ remove_alias() {
             local old_dir="$TDIR/${ALIAS_OLD[$j]}"
             if [ -d "$old_dir" ]; then
                 rm -rf "$old_dir"
-                echo "         [MIGRATED] Removed old directory: ${ALIAS_OLD[$j]}"
+                if [ ! -d "$old_dir" ]; then
+                    echo "         [MIGRATED] Removed old directory: ${ALIAS_OLD[$j]}"
+                else
+                    echo "         [WARN] Failed to remove old directory: ${ALIAS_OLD[$j]}"
+                fi
             fi
         fi
     done

@@ -18,7 +18,7 @@ feature of the prototype.
 
 What it deliberately does NOT commit to is visual design: it makes no claims
 about colors, typography, spacing systems, or brand. Visual execution happens
-downstream (a human designer or creekmoon-aglaea-design), on top of this
+downstream (a human designer or creekmoon-design), on top of this
 structure — enhancing it, not renegotiating it.
 
 Therefore prototypes are **grayscale wireframes**:

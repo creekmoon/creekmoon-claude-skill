@@ -20,10 +20,19 @@ set "API_URL=https://gitee.com/api/v5/repos/creekmoon/creekmoon-claude-skill/con
 :: Alias map: when a skill directory is renamed, add a pair here.
 :: ALIAS_OLD_n  = the old directory name (to be cleaned up)
 :: ALIAS_NEW_n  = the new directory name (the one in the repo now)
+:: Newest aliases first so version checks prefer the latest old copy.
 :: ----------------------------------------------------------------
-set "ALIAS_COUNT=1"
-set "ALIAS_OLD_1=creekmoon-lightcone-readme"
-set "ALIAS_NEW_1=creekmoon-trailblazer-readme"
+set "ALIAS_COUNT=5"
+set "ALIAS_OLD_1=creekmoon-trailblazer-readme"
+set "ALIAS_NEW_1=creekmoon-readme"
+set "ALIAS_OLD_2=creekmoon-lightcone-readme"
+set "ALIAS_NEW_2=creekmoon-readme"
+set "ALIAS_OLD_3=creekmoon-aglaea-design"
+set "ALIAS_NEW_3=creekmoon-design"
+set "ALIAS_OLD_4=creekmoon-cerydra-codex"
+set "ALIAS_NEW_4=creekmoon-codex"
+set "ALIAS_OLD_5=creekmoon-topaz-pm"
+set "ALIAS_NEW_5=creekmoon-pm"
 
 :: ================================================================
 :: STEP 0 - Connectivity
@@ -98,9 +107,13 @@ echo  #    Skill Name                               Remote       Installed    St
 echo  ---- ---------------------------------------- ------------ ------------ --------
 for /l %%i in (1,1,%SKCOUNT%) do (
     set "ST=[new   ]"
-    if "!LV%%i!"=="!RV%%i!"  set "ST=[ok    ]"
-    if not "!LV%%i!"=="---" (
-        if not "!LV%%i!"=="!RV%%i!"  set "ST=[update]"
+    if "!LMIG%%i!"=="Y" (
+        set "ST=[migrate]"
+    ) else (
+        if "!LV%%i!"=="!RV%%i!"  set "ST=[ok    ]"
+        if not "!LV%%i!"=="---" (
+            if not "!LV%%i!"=="!RV%%i!"  set "ST=[update]"
+        )
     )
     set "_N=!SK%%i!                                        "
     set "_N=!_N:~0,40!"
@@ -281,7 +294,11 @@ for /l %%a in (1,1,%ALIAS_COUNT%) do (
     if /i "%~1"=="!ALIAS_NEW_%%a!" (
         if exist "%TDIR%\!ALIAS_OLD_%%a!" (
             rd /s /q "%TDIR%\!ALIAS_OLD_%%a!" 2>nul
-            echo          [MIGRATED] Removed old directory: !ALIAS_OLD_%%a!
+            if exist "%TDIR%\!ALIAS_OLD_%%a!" (
+                echo          [WARN] Failed to remove old directory: !ALIAS_OLD_%%a!
+            ) else (
+                echo          [MIGRATED] Removed old directory: !ALIAS_OLD_%%a!
+            )
         )
     )
 )
@@ -317,15 +334,18 @@ for %%s in (!SK%~1!) do (
         del "%TMPF%" 2>nul
     )
 )
-:: Alias fallback: if skill was renamed, show old version so it appears as [update] not [new]
+:: Alias fallback: if skill was renamed, flag LMIG so it shows as [migrate]
 if "!LV%~1!"=="---" (
     for %%s in (!SK%~1!) do (
         for /l %%a in (1,1,%ALIAS_COUNT%) do (
-            if /i "%%s"=="!ALIAS_NEW_%%a!" (
-                if exist "%TDIR%\!ALIAS_OLD_%%a!\SKILL.md" (
-                    copy /y "%TDIR%\!ALIAS_OLD_%%a!\SKILL.md" "%TMPF%" >nul 2>nul
-                    for /f "tokens=2 delims=: " %%v in ('findstr /b /i "version:" "%TMPF%" 2^>nul') do set "LV%~1=%%v"
-                    del "%TMPF%" 2>nul
+            if "!LV%~1!"=="---" (
+                if /i "%%s"=="!ALIAS_NEW_%%a!" (
+                    if exist "%TDIR%\!ALIAS_OLD_%%a!\SKILL.md" (
+                        set "LMIG%~1=Y"
+                        copy /y "%TDIR%\!ALIAS_OLD_%%a!\SKILL.md" "%TMPF%" >nul 2>nul
+                        for /f "tokens=2 delims=: " %%v in ('findstr /b /i "version:" "%TMPF%" 2^>nul') do set "LV%~1=%%v"
+                        del "%TMPF%" 2>nul
+                    )
                 )
             )
         )
