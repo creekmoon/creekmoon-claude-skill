@@ -209,20 +209,13 @@ if "!GITOK!"=="Y" (
     echo.
 )
 
-:: HTTP fallback: download SKILL.md, then remove any extra files/dirs in the skill folder
-echo          Downloading via HTTP (SKILL.md only)...
+:: HTTP fallback: recursively stage the complete skill, then mirror it into place
+echo          Downloading via HTTP (complete skill)...
 if not exist "%TDIR%" mkdir "%TDIR%"
 for /l %%i in (1,1,%SKCOUNT%) do (
     if "!SEL%%i!"=="Y" (
-        set "_DST=%TDIR%\!SK%%i!"
-        if not exist "!_DST!" mkdir "!_DST!"
-        curl -fsSL "!RAW!/!SK%%i!/SKILL.md" -o "!_DST!\SKILL.md" 2>nul
+        call :INSTALL_FROM_HTTP "!SK%%i!"
         if not errorlevel 1 (
-            :: Remove files other than SKILL.md (file-level sync: keep only what HTTP source has)
-            pushd "!_DST!"
-            for %%f in (*) do if /i not "%%~nxf"=="SKILL.md" del /f /q "%%f" 2>nul
-            for /d %%d in (*) do rd /s /q "%%d" 2>nul
-            popd
             echo          [OK]   !SK%%i!
             call :REMOVE_ALIAS "!SK%%i!"
         ) else (
@@ -298,6 +291,28 @@ for /l %%i in (1,1,%SKCOUNT%) do (
 )
 goto :EOF
 
+:INSTALL_FROM_HTTP
+:: %~1 = skill name; keep the existing install untouched until staging succeeds
+set "_HTTP_STAGE=%TEMP%\csk_http_%RANDOM%_%RANDOM%"
+set "CSK_API=%API_URL%"
+set "CSK_SKILL=%~1"
+set "CSK_STAGE=!_HTTP_STAGE!"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$ProgressPreference='SilentlyContinue'; $ErrorActionPreference='Stop'; function Sync-RemoteDir([string]$RelativePath, [string]$LocalPath) { $items = Invoke-RestMethod -Uri ($env:CSK_API + '/' + $RelativePath) -TimeoutSec 20; New-Item -ItemType Directory -Force -Path $LocalPath | Out-Null; foreach ($item in $items) { if ($item.type -eq 'dir') { Sync-RemoteDir $item.path (Join-Path $LocalPath $item.name) } elseif ($item.type -eq 'file') { Invoke-WebRequest -UseBasicParsing -Uri $item.download_url -OutFile (Join-Path $LocalPath $item.name) -TimeoutSec 30 } } }; Sync-RemoteDir $env:CSK_SKILL $env:CSK_STAGE" >nul
+if errorlevel 1 (
+    if exist "!_HTTP_STAGE!" rd /s /q "!_HTTP_STAGE!" 2>nul
+    exit /b 1
+)
+if not exist "!_HTTP_STAGE!\SKILL.md" (
+    if exist "!_HTTP_STAGE!" rd /s /q "!_HTTP_STAGE!" 2>nul
+    exit /b 1
+)
+set "_HTTP_DST=%TDIR%\%~1"
+robocopy "!_HTTP_STAGE!" "!_HTTP_DST!" /MIR /NFL /NDL /NJH /NJS >nul 2>nul
+set "_HTTP_RC=!ERRORLEVEL!"
+if exist "!_HTTP_STAGE!" rd /s /q "!_HTTP_STAGE!" 2>nul
+if !_HTTP_RC! GEQ 8 exit /b 1
+exit /b 0
+
 :REMOVE_ALIAS
 :: %~1 = new skill name just installed; remove old alias dir if present
 for /l %%a in (1,1,%ALIAS_COUNT%) do (
@@ -341,7 +356,7 @@ if "!REPO_READY!"=="Y" (
     goto :EOF
 )
 :: Fallback: HTTP fetch (used when git clone was unavailable)
-curl -s --max-time 10 "%RAW%/!SK%~1!/SKILL.md" -o "%TMPF%" 2>nul
+curl -sL --max-time 10 "%RAW%/!SK%~1!/SKILL.md" -o "%TMPF%" 2>nul
 if exist "%TMPF%" (
     for /f "tokens=2 delims=: " %%v in ('findstr /b /i "version:" "%TMPF%" 2^>nul') do set "RV%~1=%%v"
     del "%TMPF%" 2>nul
