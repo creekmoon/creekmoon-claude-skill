@@ -1,7 +1,7 @@
 ---
 name: creekmoon-n8n-artist
-version: 1.8.0
-description: N8N艺术家——n8n 工作流编排美学与健康管理技能：以编排分布整理（节点坐标重排、画布分区、消除连线交叉）、节点命名规范（动词+业务对象的语义命名）、Code 节点 JS/Python 优雅代码风格、执行历史与失效变量引用异常巡检（含表达式健康检查）、Agent 工具编排设计（工具调用链顺序与兜底、toolDescription、$fromAI 参数质量、检索覆盖缝隙）、LLM 节点提示词瘦身去废话（默认保守改动+前后对比预览确认）、工作流检查与四维评分（命名/参数/历史运行/业务编排各 10 分，逐节点过检查清单）为核心能力。支持经 n8n MCP 自动拉取工作流 JSON 与执行历史，也支持用户直接粘贴 workflow JSON。Make sure to use this skill whenever the user 要对 n8n 工作流做检查或评分（工作流检查/工作流评分/体检/打分/量化健康度）、优化一个 n8n 工作流、整理编排节点分布或画布布局、规范节点命名、审查 Code 节点代码风格、排查工作流执行失败与节点异常、查找失效的变量引用与表达式、设计或优化 AI Agent 的工具调用（工具描述、调用顺序、检索类工具不命中）、精简 AI Agent / LLM 节点的提示词减少废话和 token 消耗，或粘贴 n8n workflow JSON 要求 review。即使用户只说"这个 n8n 流程有没有问题""帮我检查一下这个工作流""帮我整理一下编排""这个 workflow 一直报错""Agent 该调的没调、该查的查不到"也应触发。
+version: 1.9.0
+description: N8N艺术家——n8n 工作流编排美学与健康管理技能：以编排分布整理（节点坐标重排、画布分区、消除连线交叉）、节点命名规范（动词+业务对象的语义命名）、Code 节点 TS/JS/Python 优雅代码风格、执行历史与失效变量引用异常巡检（含表达式健康检查）、Agent 工具编排设计（工具调用链顺序与兜底、toolDescription、$fromAI 参数质量、检索覆盖缝隙）、LLM 节点提示词瘦身去废话（默认保守改动+前后对比预览确认）、工作流检查与四维评分（命名/参数/历史运行/业务编排各 10 分，逐节点过检查清单）为核心能力。支持经 n8n MCP 自动拉取工作流 JSON 与执行历史，也支持用户直接粘贴 workflow JSON。Make sure to use this skill whenever the user 要对 n8n 工作流做检查或评分（工作流检查/工作流评分/体检/打分/量化健康度）、优化一个 n8n 工作流、整理编排节点分布或画布布局、规范节点命名、审查 Code 节点代码风格、排查工作流执行失败与节点异常、查找失效的变量引用与表达式、设计或优化 AI Agent 的工具调用（工具描述、调用顺序、检索类工具不命中）、精简 AI Agent / LLM 节点的提示词减少废话和 token 消耗，或粘贴 n8n workflow JSON 要求 review。即使用户只说"这个 n8n 流程有没有问题""帮我检查一下这个工作流""帮我整理一下编排""这个 workflow 一直报错""Agent 该调的没调、该查的查不到"也应触发。
 ---
 
 # N8N艺术家
@@ -13,7 +13,7 @@ n8n 工作流的「美学 + 健康度」双重管家。一条工作流不仅要�
 | 职责 | 回答的问题 | 详细规则 |
 |------|-----------|---------|
 | A. 布局与命名 | 画布乱不乱？节点名看不看得懂？ | [references/layout-and-naming.md](references/layout-and-naming.md) |
-| B. Code 节点风格 | Code 节点里的 JS/Python 优不优雅？ | [references/code-style.md](references/code-style.md) |
+| B. Code 节点风格 | Code 节点里的 TS/JS/Python 优不优雅？ | [references/code-style.md](references/code-style.md) |
 | C. 异常体检 | 哪里在坏？哪里有失效引用？ | [references/anomaly-check.md](references/anomaly-check.md) |
 | D. Prompt 瘦身 | LLM 节点的提示词有没有废话？ | [references/prompt-polish.md](references/prompt-polish.md) |
 | E. Agent 工具编排 | 工具调用链设计对不对？检索为什么 miss？ | [references/agent-tool-orchestration.md](references/agent-tool-orchestration.md) |
@@ -81,9 +81,9 @@ Step 3  输出：审查报告（只读）或 变更清单 + 修改产物（改�
 
 ## 场景速览（详细规则在参考文件）
 
-**A. 布局与命名**——触发器在最左，主线从左到右同一水平带；相邻节点 x 间距 ≥220、y 间距 ≥110，坐标取 20 的倍数；错误分支统一向下；无连线交叉；节点名 = 动词 + 业务对象、中文优先（术语可保留英文），禁用 `HTTP Request 1` 式默认名。
+**A. 布局与命名**——先删纯透传/换名/包常量的冗余节点，再整理坐标；主线短而直白，分区少而轻，说明文字不淹没节点。触发器在最左，主线从左到右同一水平带；相邻节点 x 间距 ≥220、y 间距 ≥110，坐标取 20 的倍数；错误分支统一向下；无连线交叉；节点名 = 动词 + 业务对象、中文优先（术语可保留英文），禁用 `HTTP Request 1` 式默认名。
 
-**B. Code 节点风格**——能用内置节点（Set、Item Lists、Sort、Aggregate）表达的不写 Code；Run Once for All Items 必须 return items 数组；Happy Path First；分区注释；禁硬编码密钥（走 `$env` / credentials）。
+**B. Code 节点风格**——能用内置节点（Set、Item Lists、Sort、Aggregate）表达的不写 Code；Run Once for All Items 必须 return items 数组；TS/JS 与 Python 共用 Happy Path First、Name == Behavior、0-4 分区、避免过度抽取/防御/嵌套三元、纯转换流式表达、注释信息增量等约定；认证秘密由专用节点的 credential 字段承接，不在 Code 或普通 items 中传递。
 
 **C. 异常体检**——执行历史看失败聚类和耗时趋势；静态检查四查失效引用（引用不存在节点 / 引用 disabled 节点 / 孤儿连接 / 字段级失效）；pinData 残留、矛盾配置（retryOnFail + continueOnFail 同开）等杂项。
 
@@ -124,7 +124,7 @@ Step 3  输出：审查报告（只读）或 变更清单 + 修改产物（改�
 - [ ] 已激活工作流无未发布的草稿修复——否则 -1
 
 ### 业务编排（10 分）
-- [ ] Code 节点无"Set/Edit Fields 可替代"的字段映射——每个 -1
+- [ ] 无内置节点可替代的 Code，亦无只透传/改名字段/包常量的冗余节点——每处 -1（同一节点不重复扣）
 - [ ] 无跨节点复制粘贴的逻辑块（应抽 Sub-workflow）——每处 -1
 - [ ] 循环内无逐条调外部 API（可批处理）——每处 -1
 - [ ] Agent 工具链有断链兜底路径——每条链 -1
@@ -150,7 +150,7 @@ Step 3  输出：审查报告（只读）或 变更清单 + 修改产物（改�
 | 场景 | 文件 | 何时读 |
 |------|------|--------|
 | A | [references/layout-and-naming.md](references/layout-and-naming.md) | 布局整理、命名审查、重命名操作前 |
-| B | [references/code-style.md](references/code-style.md) | 审查/编写 Code 节点（JS/Python）时 |
+| B | [references/code-style.md](references/code-style.md) | 审查/编写 Code 节点（TS/JS/Python）时 |
 | C | [references/anomaly-check.md](references/anomaly-check.md) | 体检、排障、失效引用检查时 |
 | D | [references/prompt-polish.md](references/prompt-polish.md) | 优化 LLM 节点提示词时 |
 | E | [references/agent-tool-orchestration.md](references/agent-tool-orchestration.md) | 设计/审查 Agent 工具调用、检索类工具不命中时 |
